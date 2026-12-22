@@ -5,3 +5,4 @@ edition = "2024"
 
 # Add whatever your solutions need, e.g. `cargo add regex --package solutions`.
 [dependencies]
+regex = "1.12.3"
