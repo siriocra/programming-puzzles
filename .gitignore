@@ -4,3 +4,5 @@
 !/inputs/README.md
 # Session cookies.
 .env
+# Python solutions keep their inputs next to them.
+/python/**/*.txt

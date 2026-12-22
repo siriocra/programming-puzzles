@@ -16,6 +16,7 @@ Rust framework for [Advent of Code](https://adventofcode.com) and
         ec/story3/quest01.rs
     tests/                example and custom cases (committed)
     inputs/               your personal inputs (gitignored)
+    python/aoc/2024/      older Python solutions, outside the framework
 
 ## Setup
 
@@ -41,3 +42,8 @@ next part after a correct one. `cargo test` runs all cases.
 Inputs are never committed. Files in `tests/*/part*_site.*` are copied from puzzle
 pages, and Advent of Code asks people not to republish puzzle text. To keep them
 local, add `*_site.in` and `*_site.out` to `.gitignore`.
+
+## Python solutions (2024)
+
+These don't use `cargo puzzle`. Put `d1_in.txt` in `python/aoc/2024/`, then run
+`python3 1.py` from that folder; the answer goes to `d1_out.txt`.
