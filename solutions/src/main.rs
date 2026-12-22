@@ -16,7 +16,7 @@ fn main() -> ExitCode {
             let only = rest.first().and_then(|p| p.parse().ok());
             let mut r = solutions::Report::default();
             solutions::test_puzzle(puzzle, only, &mut r);
-            println!("{} passed, {} failed, {} skipped", r.passed, r.failed, r.skipped);
+            println!("{} passed, {} failed, {} skipped, {} known failures", r.passed, r.failed, r.skipped, r.known);
             if r.failed == 0 { ExitCode::SUCCESS } else { ExitCode::FAILURE }
         }
         ["solve", puzzle, part, input] => {

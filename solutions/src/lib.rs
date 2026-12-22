@@ -12,6 +12,7 @@ pub struct Report {
     pub passed: u32,
     pub failed: u32,
     pub skipped: u32,
+    pub known: u32,
 }
 
 fn is_todo(e: &(dyn std::any::Any + Send)) -> bool {
@@ -48,10 +49,18 @@ pub fn test_puzzle(puzzle: &str, only: Option<u8>, report: &mut Report) {
             report.skipped += 1;
             continue;
         };
+        // A `<name>.known` file says why a case is expected to fail.
+        let known = read_input(&case.with_extension("known")).ok();
         match panic::catch_unwind(|| solve(&input)) {
             Ok(got) if got.trim() == expected.trim() => {
-                println!("ok   {puzzle} {name}");
+                let stale = if known.is_some() { " (passes now, delete its .known file)" } else { "" };
+                println!("ok   {puzzle} {name}{stale}");
                 report.passed += 1;
+            }
+            Ok(got) if known.is_some() => {
+                let why = known.unwrap_or_default();
+                println!("known {puzzle} {name}: expected {}, got {got} ({why})", expected.trim());
+                report.known += 1;
             }
             Ok(got) => {
                 println!("FAIL {puzzle} {name}: expected {}, got {got}", expected.trim());
