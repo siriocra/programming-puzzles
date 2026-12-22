@@ -37,12 +37,6 @@ Needs Rust 1.85+, `curl` and `openssl` (1.1.1+ or 3).
 `submit` runs the tests first, refuses an answer already rejected, and fetches the
 next part after a correct one. `cargo test` runs all cases.
 
-## A note on publishing
-
-Inputs are never committed. Files in `tests/*/part*_site.*` are copied from puzzle
-pages, and Advent of Code asks people not to republish puzzle text. To keep them
-local, add `*_site.in` and `*_site.out` to `.gitignore`.
-
 ## Python solutions (2024)
 
 These don't use `cargo puzzle`. Put `d1_in.txt` in `python/aoc/2024/`, then run
