@@ -1,0 +1,6 @@
+/target
+# Personal puzzle inputs and submission history: never commit these.
+/inputs/*
+!/inputs/README.md
+# Session cookies.
+.env

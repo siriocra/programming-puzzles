@@ -1,0 +1,7 @@
+[workspace]
+members = ["framework", "solutions"]
+resolver = "3"
+
+[profile.release]
+overflow-checks = true
+debug-assertions = true

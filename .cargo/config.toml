@@ -1,0 +1,2 @@
+[alias]
+puzzle = "run --quiet --package puzzle --"
