@@ -51,7 +51,7 @@ fn calc_pairs(data: &Array2D<char>) -> i32 {
     return calc_neighbors / 2;
 }
 
-fn bfs(start: (usize, usize), end: (usize, usize), data: Vec<&Array2D<char>>) -> i32 {
+fn bfs(start: (usize, usize), end: (usize, usize), data: Vec<&Array2D<char>>, rotating: bool) -> i32 {
     let mut queue: PriorityQueue<(usize, (usize, usize)), Reverse<i32>> = PriorityQueue::new();
     let w = data[0].row_len();
     let h = data[0].num_rows();
@@ -103,7 +103,9 @@ fn bfs(start: (usize, usize), end: (usize, usize), data: Vec<&Array2D<char>>) ->
             println!("{} {} {}", new_end.0, new_end.1, d[new_end]);
             ans = min(ans, d[new_end]);
         }
-        new_end = rotate_end(new_end, w);
+        if rotating {
+            new_end = rotate_end(new_end, w);
+        }
     }
     return ans;
 }
@@ -131,14 +133,14 @@ fn solve_part1(input: String) -> i32 {
 
 fn solve_part2(input: String) -> i32 {
     let (data, start, end) = parse_input(input);
-    return bfs(start, end, vec![&data, &data, &data]);
+    return bfs(start, end, vec![&data, &data, &data], false);
 }
 
 fn solve_part3(input: String) -> i32 {
     let (data, start, end) = parse_input(input);
     let data_2 = rotate(&data);
     let data_3 = rotate(&data_2);
-    return bfs(start, end, vec![&data, &data_2, &data_3]);
+    return bfs(start, end, vec![&data, &data_2, &data_3], true);
 }
 
 // Adapters for the puzzle framework.

@@ -30,7 +30,7 @@ fn one_round(numbers: &mut Vec<i64>, stage_1: bool) {
 fn solve_part1(input: String) -> i64 {
     let mut numbers = input.split_whitespace().map(|x| x.parse::<i64>().unwrap()).collect::<Vec<_>>();
     let mut stage_1 = true;
-    'round: for round in 1..10 {
+    'round: for round in 1..=10 {
         one_round(&mut numbers, stage_1);
         if stage_1 {
             for i in 0..numbers.len()-1 {
