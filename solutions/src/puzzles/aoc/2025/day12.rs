@@ -1,5 +1,4 @@
 use regex::Regex;
-use z3::{Model, Solvable, Solver, ast::{Ast, Bool, Int}};
 
 fn parse_input(input: String) -> (Vec<Vec<String>>, Vec<((u32, u32), Vec<u32>)>) {
     let mut shapes = Vec::new();

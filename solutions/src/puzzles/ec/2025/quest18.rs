@@ -1,6 +1,5 @@
-use std::{cmp::Reverse, collections::{HashMap, VecDeque}};
+use std::collections::HashMap;
 
-use priority_queue::PriorityQueue;
 use regex::Regex;
 
 fn parse_plant(line: &str) -> (i32, i32) {
@@ -136,7 +135,7 @@ fn solve_part3(input: String) -> i64 {
     let mut optimal = vec![1; test_cases[0].len()];
     let mut optimal_energy = activate(0, &mut graph, Some(&optimal));
     loop {
-        let (energy, min_path) = find_min_path(0, 1, &mut graph, Some(&optimal));
+        let (_energy, min_path) = find_min_path(0, 1, &mut graph, Some(&optimal));
         let remove_v = min_path[min_path.len() - 2];
         optimal[(remove_v - 1) as usize] = 0;
         let changed_energy = activate(0, &mut graph, Some(&optimal));

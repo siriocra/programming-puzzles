@@ -8,10 +8,9 @@ fn parse_input(input: String) -> Array2D<u32> {
 
 fn solve_part1(input: String) -> u32 {
     let data = parse_input(input);
-    let mut max_num = 0;
     let mut ans = 0;
     for i in 0..data.num_rows() {
-        max_num = 0;
+        let mut max_num = 0;
         for j in 0..data.num_columns() {
             for j2 in j+1..data.num_columns() {
                 let new_num = data[(i, j)] * 10 + data[(i, j2)];

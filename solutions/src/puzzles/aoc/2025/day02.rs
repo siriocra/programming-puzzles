@@ -28,7 +28,7 @@ fn calc(min_num: i64, max_num: i64, repeats: usize, cache: &mut HashMap<i64, boo
     let mut part = first.to_string();
     loop {
         let mut full_str = part.clone();
-        for i in 1..repeats {
+        for _i in 1..repeats {
             full_str += &part;
         } 
         let full = full_str.parse::<i64>().unwrap();

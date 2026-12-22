@@ -10,18 +10,6 @@ fn parse_input(input: String) -> Array2D<bool> {
     return Array2D::from_rows(&data).unwrap();
 }
 
-fn count_active(data: Array2D<bool>) -> i32 {
-    let mut count = 0;
-    for row_iter in data.rows_iter() {
-        for element in row_iter {
-            if *element == true {
-                count += 1;
-            }
-        }
-    }
-    return count;
-}
-
 fn is_active(data: &Array2D<bool>, (i, j): (i32, i32)) -> bool {
     let neighbors = [(-1, -1), (1, -1), (-1, 1), (1, 1)];
     let mut count = 0;
@@ -44,7 +32,7 @@ fn solve_part1(input: String) -> i32 {
     let mut data = parse_input(input);
     let mut new_data = Array2D::filled_with(false, data.num_rows(), data.num_columns());
     let mut ans = 0;
-    for round in 0..10 {
+    for _round in 0..10 {
         for i in 0..data.num_rows() {
             for j in 0..data.num_columns() {
                 if is_active(&data, (i as i32, j as i32)) {
@@ -64,7 +52,7 @@ fn solve_part2(input: String) -> i32 {
     let mut data = parse_input(input);
     let mut new_data = Array2D::filled_with(false, data.num_rows(), data.num_columns());
     let mut ans = 0;
-    for round in 0..2025 {
+    for _round in 0..2025 {
         for i in 0..data.num_rows() {
             for j in 0..data.num_columns() {
                 if is_active(&data, (i as i32, j as i32)) {
@@ -96,7 +84,7 @@ fn contains_subdata(data: &Array2D<bool>, full_data: &Array2D<bool>) -> bool {
 }
 
 fn solve_part3(input: String) -> i64 {
-    let mut data = parse_input(input);
+    let data = parse_input(input);
     let mut full_data = Array2D::filled_with(false, 34, 34);
     let mut new_data = Array2D::filled_with(false, 34, 34);
     let mut cache = HashMap::new();

@@ -1,6 +1,6 @@
 use std::{cmp::{max, min}, collections::HashSet};
 
-use itertools::{Itertools, all};
+use itertools::Itertools;
 
 fn parse_input(input: String) -> Vec<(u32, u32)> {
     input.lines()

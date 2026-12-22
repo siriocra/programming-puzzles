@@ -1,4 +1,4 @@
-use std::{clone, collections::HashMap};
+use std::collections::HashMap;
 use regex::Regex;
 
 fn parse_input(input: &String) -> (Vec<&str>, HashMap<char, Vec<char>>) {

@@ -1,4 +1,4 @@
-use std::{cmp::{Reverse, min}, collections::VecDeque};
+use std::cmp::{Reverse, min};
 
 use array2d::Array2D;
 use priority_queue::PriorityQueue;
@@ -69,7 +69,7 @@ fn bfs(start: (usize, usize), end: (usize, usize), data: Vec<&Array2D<char>>, ro
     ];
     distance[0][start] = 0;
     while !queue.is_empty() {
-        let ((plane, v), dist) = queue.pop().unwrap();
+        let ((plane, v), _dist) = queue.pop().unwrap();
         let next_p = (plane + 1) % 3;
         visited[plane][v] = true;
         let mut neighbors: Vec<(i32, i32)> = vec![];

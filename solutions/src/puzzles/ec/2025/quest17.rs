@@ -81,7 +81,7 @@ fn calc_distance(radius: i32, volcano: &(usize, usize), start: &(usize, usize), 
 
     queue.push(*start, Reverse(0));
     while !queue.is_empty() {
-        let (p, p_dist) = queue.pop().unwrap();
+        let (p, _p_dist) = queue.pop().unwrap();
         if p.0 == volcano.0 {
             if p.1 < volcano.1 {
                 path[p] = 'L';

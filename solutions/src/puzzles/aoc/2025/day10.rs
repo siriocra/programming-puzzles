@@ -1,8 +1,7 @@
 use std::cmp::min;
 
-use itertools::max;
 use regex::Regex;
-use z3::{Optimize, Solver, ast::Int};
+use z3::{Optimize, ast::Int};
 
 fn parse_input(input: String) -> Vec<(Vec<bool>, Vec<Vec<u32>>, Vec<u32>)> {
     let re_config = Regex::new(r"\[([#.]+)\]").unwrap();
@@ -61,40 +60,6 @@ fn solve_part1(input: String) -> u32 {
     ans
 }
 
-fn brute_force_joltage(cur_index: usize, presses: u32, cur_config: &mut [u32], buttons: &[Vec<u32>], max_joltage: u32) -> u32 {
-    if cur_index == buttons.len() {
-        if cur_config.iter().filter(|b| **b > 0).count() == 0 {
-            return presses;
-        }
-        return u32::MAX;
-    }
-    let mut min_presses = brute_force_joltage(cur_index + 1, presses, cur_config, buttons, max_joltage);
-    let mut pr_i = 0;
-    'pr_i: while pr_i < max_joltage {
-        for button in &buttons[cur_index] {
-            if cur_config[*button as usize] == 0 {
-                break 'pr_i;
-            }
-        }
-        for button in &buttons[cur_index] {
-            cur_config[*button as usize] -= 1;
-        }
-        pr_i += 1;
-        let option = brute_force_joltage(
-            cur_index + 1, 
-            presses + pr_i,
-            cur_config, 
-            buttons,
-            max_joltage,
-        );
-        min_presses = min(min_presses, option);
-    }
-    for button in &buttons[cur_index] {
-        cur_config[*button as usize] += pr_i;
-    }
-    min_presses
-}
-
 fn z3(buttons: &[Vec<u32>], joltage: &[u32], max_joltage: u32) -> u64 {
     let solver = Optimize::new();
     let mut variables = Vec::new();
@@ -124,18 +89,6 @@ fn z3(buttons: &[Vec<u32>], joltage: &[u32], max_joltage: u32) -> u64 {
         },
         _ => panic!()
     }
-}
-
-pub fn part2_slow(input: String) -> u32 {
-    let machines = parse_input(input);
-    let mut ans = 0;
-    for (_, buttons, joltage) in machines {
-        let max_joltage = joltage.iter().max().unwrap();
-        let presses = brute_force_joltage(0, 0, &mut joltage.clone(), &buttons, *max_joltage);
-        dbg!(presses);
-        ans += presses;
-    }
-    ans
 }
 
 fn solve_part2(input: String) -> u64 {

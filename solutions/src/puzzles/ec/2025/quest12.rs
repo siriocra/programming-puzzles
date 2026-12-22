@@ -61,7 +61,6 @@ fn solve_part2(input: String) -> i32 {
 
 fn solve_part3(input: String) -> i32 {
     let data = parse_input(input);
-    let mut ans = 0;
     let mut max_destroyed = 0;
     let mut first_best = (0, 0);
     let mut component = 1;
@@ -81,7 +80,6 @@ fn solve_part3(input: String) -> i32 {
     let mut visited_first = Array2D::filled_with(0, data.len(), data[0].len());
     bfs(&mut visited_first, &data, vec![first_best], component);
     component += 1;
-    ans += max_destroyed;
 
     max_destroyed = 0;
     let mut second_best = (0, 0);
@@ -105,7 +103,6 @@ fn solve_part3(input: String) -> i32 {
     let mut visited_second = visited_first.clone();
     bfs(&mut visited_second, &data, vec![second_best], component);
     component += 1;
-    ans += max_destroyed;
 
     max_destroyed = 0;
     let mut third_best = (0, 0);

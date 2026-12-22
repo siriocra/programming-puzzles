@@ -1,4 +1,3 @@
-use core::num;
 
 use array2d::Array2D;
 
@@ -16,11 +15,10 @@ fn parse_input(input: String) -> (Array2D<i64>, Vec<char>) {
 }
 
 fn parse_input_p2(input: String) -> (Array2D<i64>, Vec<char>) {
-    let mut ops: Vec<char> = Vec::new();
     let lines_v = input.lines().collect::<Vec<&str>>();
     let w = lines_v[0].len();
     let h = lines_v.len() - 1;
-    ops = lines_v[lines_v.len() - 1].split_ascii_whitespace().map(|x| x.chars().nth(0).unwrap()).collect::<Vec<_>>();
+    let mut ops: Vec<char> = lines_v[lines_v.len() - 1].split_ascii_whitespace().map(|x| x.chars().nth(0).unwrap()).collect::<Vec<_>>();
     let mut numbers: Array2D<i64> = Array2D::filled_with(0, h, ops.len());
     let mut cur_col = 0;
     let mut cur_len = w + 1;
